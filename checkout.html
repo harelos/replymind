@@ -3,245 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upgrade — ReplyMind</title>
-  <meta name="description" content="Upgrade your ReplyMind plan to unlock unlimited AI-powered email replies, custom intents, contact memory, and LinkedIn support." />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Paddle.js loads only when CHECKOUT_PAUSED is false (see the script at the bottom). -->
+  <title>Upgrade to Pro · ReplyMind</title>
+  <meta name="description" content="ReplyMind Pro: unlimited replies and contact memory. $9 a month or $69 a year." />
+  <meta name="robots" content="noindex" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <!-- Paddle.js loads only when CHECKOUT_PAUSED is false and the plan has a real price id (script at the bottom). -->
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #080D1A; --navy-2: #0D1526; --navy-3: #111E35;
-      --blue: #4F8EF7; --blue-bright: #6BA3FF;
-      --white: #FFFFFF; --white-70: rgba(255,255,255,0.7); --white-50: rgba(255,255,255,0.5);
-      --white-40: rgba(255,255,255,0.4); --white-10: rgba(255,255,255,0.06);
-      --green: #10B981; --green-light: #34D399;
-      --border: rgba(255,255,255,0.08);
-      --font-display: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
-    }
-    body { background: var(--navy); color: var(--white); font-family: var(--font-body); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-    nav { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-    nav a.nav-logo { text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .nav-icon { width: 28px; height: 28px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
-    .nav-text { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--white); }
-    .nav-back { font-size: 13px; color: var(--white-50); text-decoration: none; transition: color 0.15s; }
-    .nav-back:hover { color: var(--white); }
-
-    .container { max-width: 560px; margin: 0 auto; padding: 28px 24px 60px; text-align: center; }
-
-    .plan-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.3); border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--blue-bright); margin-bottom: 14px; }
-
-    h1 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; }
-    .subtitle { font-size: 13px; color: var(--white-50); margin-bottom: 20px; line-height: 1.5; }
-
-    /* Compact Plan Summary Card */
-    .plan-card { background: var(--navy-2); border: 1.5px solid rgba(79,142,247,0.3); border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; text-align: left; position: relative; overflow: hidden; }
-    .plan-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--blue), transparent); }
-    .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .plan-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
-    .plan-price { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -1px; white-space: nowrap; }
-    .plan-price .dollar { font-size: 15px; vertical-align: top; margin-top: 3px; display: inline-block; }
-    .plan-price .period { font-size: 13px; font-weight: 400; color: var(--white-50); letter-spacing: 0; }
-    .plan-meta { font-size: 12.5px; color: var(--white-50); margin-top: 6px; line-height: 1.5; }
-    .plan-features { display: none; }
-
-    /* Billing descriptor note (chargeback prevention) */
-    .pay-note { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--white-70); background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.25); border-radius: 10px; padding: 11px 16px; text-align: center; line-height: 1.45; }
-    .pay-note strong { color: var(--white); font-weight: 700; letter-spacing: 0.3px; }
-    .pay-note .pay-note-icon { font-size: 15px; flex-shrink: 0; }
-
-    /* Setup Notice */
-    .setup-notice { background: rgba(16,185,129,0.06); border: 1.5px solid rgba(16,185,129,0.2); border-radius: 16px; padding: 28px 24px; margin-bottom: 32px; }
-    .setup-icon { font-size: 36px; margin-bottom: 12px; }
-    .setup-notice h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--green-light); }
-    .setup-notice p { font-size: 14px; color: var(--white-70); margin: 0; line-height: 1.6; }
-
-    /* Email Form */
-    .notify-form { margin-top: 24px; }
-    .form-group { display: flex; gap: 8px; margin-bottom: 12px; }
-    .form-input { flex: 1; padding: 14px 18px; background: var(--navy-3); border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; color: var(--white); font-family: var(--font-body); outline: none; transition: border-color 0.2s; }
-    .form-input::placeholder { color: var(--white-40); }
-    .form-input:focus { border-color: rgba(79,142,247,0.5); }
-    .form-btn { padding: 14px 24px; background: var(--blue); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: var(--font-body); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-    .form-btn:hover { background: #3A7BE0; transform: translateY(-1px); }
-    .form-note { font-size: 12px; color: var(--white-40); }
-
-    /* Success state */
-    .notify-success { display: none; padding: 20px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; margin-top: 16px; }
-    .notify-success.show { display: block; }
-    .notify-success p { color: var(--green-light); font-weight: 600; font-size: 15px; margin: 0; }
-
-    /* Trust Signals */
-    .trust { display: flex; justify-content: center; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
-    .trust-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--white-40); }
-    .trust-item span { font-size: 16px; }
-
-    /* Alternative CTA */
-    .alt-cta { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border); }
-    .alt-cta p { font-size: 14px; color: var(--white-50); margin-bottom: 12px; }
-    .alt-cta a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--blue-bright); text-decoration: none; padding: 10px 20px; border: 1.5px solid rgba(79,142,247,0.3); border-radius: 10px; transition: all 0.15s; }
-    .alt-cta a:hover { background: rgba(79,142,247,0.08); border-color: var(--blue); }
-
-    footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.2); }
-    footer a { color: rgba(255,255,255,0.4); text-decoration: none; margin: 0 12px; }
-
-    @media(max-width: 560px) {
-      .form-group { flex-direction: column; }
-      .trust { gap: 16px; }
-    }
-    .pause-panel { background: var(--navy-2); border: 1.5px solid rgba(79,142,247,0.35); border-radius: 14px; padding: 22px 20px; text-align: left; }
-    .pause-panel h2 { font-family: var(--font-body); font-size: 18px; line-height: 1.4; font-weight: 700; margin-bottom: 10px; }
-    .pause-panel p { font-size: 15px; line-height: 1.6; color: var(--white-70); }
-    .pause-form { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-    .pause-form input { flex: 1 1 200px; min-width: 0; font: 500 15px var(--font-body); color: var(--white); background: var(--navy-3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-    .pause-form button { flex: 0 0 auto; font: 700 15px var(--font-body); color: var(--white); background: var(--blue); border: 0; border-radius: 10px; padding: 12px 18px; cursor: pointer; }
-    .pause-msg { margin-top: 12px; font-size: 14px !important; }
-    .pause-msg a, .pause-panel a { color: var(--blue-bright); }
+    body { background: var(--rm-canvas); }
+    .co { max-width: 640px; margin: 0 auto; padding: 48px var(--rm-space-5) 72px; }
+    .co h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.15; margin: var(--rm-space-2) 0 var(--rm-space-2); }
+    .co .sub { color: var(--rm-ink-2); }
+    .co-card { background: var(--rm-surface); border: 1px solid var(--rm-line); border-radius: var(--rm-radius-lg); padding: var(--rm-space-5); margin-top: var(--rm-space-5); box-shadow: var(--rm-shadow-sm); }
+    .co-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--rm-space-4); flex-wrap: wrap; }
+    .co-head h2 { font-size: 20px; margin: 0; }
+    .co-price { font-size: 32px; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .co-price small { font-size: 15px; font-weight: 500; color: var(--rm-muted); margin-left: 4px; }
+    .co-note { color: var(--rm-success); font-weight: 600; font-size: 15px; margin-top: var(--rm-space-2); }
+    .co-card ul { list-style: none; padding: 0; margin: var(--rm-space-4) 0 0; display: grid; gap: var(--rm-space-2); color: var(--rm-ink-2); font-size: 16px; }
+    .co-card li::before { content: "✓"; color: var(--rm-success); font-weight: 700; margin-right: var(--rm-space-2); }
+    .co .billing { margin: var(--rm-space-5) 0 0; }
+    .co-pay { margin-top: var(--rm-space-4); color: var(--rm-muted); font-size: 15px; }
+    .paddle-checkout-container { margin-top: var(--rm-space-5); }
+    .co-panel { background: var(--rm-surface); border: 1px solid var(--rm-line-strong); border-radius: var(--rm-radius-lg); padding: var(--rm-space-5); }
+    .co-panel h2 { font-size: 18px; line-height: 1.4; margin: 0 0 var(--rm-space-2); max-width: none; }
+    .co-panel p { color: var(--rm-ink-2); font-size: 16px; }
+    .co-form { display: flex; gap: var(--rm-space-2); margin-top: var(--rm-space-4); flex-wrap: wrap; }
+    .co-form input { flex: 1 1 220px; min-width: 0; min-height: 44px; font: 500 16px var(--rm-font); color: var(--rm-ink); background: var(--rm-surface); border: 1px solid var(--rm-line-strong); border-radius: var(--rm-radius); padding: 0 var(--rm-space-3); }
+    .co-form input:focus { outline: none; border-color: var(--rm-accent); box-shadow: var(--rm-focus); }
+    .co-form .rm-btn { min-height: 44px; }
+    .co-msg { margin-top: var(--rm-space-3); font-size: 15px; }
+    .co-trust { display: flex; flex-wrap: wrap; gap: var(--rm-space-2) var(--rm-space-5); margin-top: var(--rm-space-5); color: var(--rm-muted); font-size: 15px; }
   </style>
 </head>
 <body>
-<nav>
-  <a href="index.html" class="nav-logo">
-    <div class="nav-icon">⚡</div>
-    <span class="nav-text">ReplyMind</span>
-  </a>
-  <a href="index.html#pricing" class="nav-back">← Back to pricing</a>
-</nav>
 
-<div class="container">
-  <div class="plan-badge" id="planBadge">⚡ Upgrading to Pro</div>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="./" class="brand" aria-label="ReplyMind home"><span class="brand-mark" aria-hidden="true">R</span>ReplyMind</a>
+    <a class="rm-btn rm-btn--ghost nav-cta" style="margin-left:auto" href="index.html#pricing">Back to pricing</a>
+  </div>
+</header>
 
-  <h1 id="pageTitle">Complete your upgrade</h1>
-  <p class="subtitle">Secure checkout via Paddle. Instant activation upon payment.</p>
+<main class="co">
+  <p class="kicker" id="planBadge">Upgrade</p>
+  <h1 id="pageTitle">Upgrade to Pro</h1>
+  <p class="sub" id="pageSub">Secure checkout by Paddle. Pro turns on for the email you pay with.</p>
 
-  <div style="display: flex; flex-direction: column; gap: 16px; max-width: 1000px; margin: 0 auto;">
-    <!-- Plan Summary (compact) -->
-    <div class="plan-card" id="planCard" style="margin-bottom: 0;">
-      <div class="plan-head">
-        <div class="plan-name" id="planName">Pro Plan</div>
-        <div class="plan-price"><span class="dollar">$</span><span id="planPrice">29</span><span class="period">/month</span></div>
-      </div>
-      <div class="plan-meta" id="planMeta"></div>
-      <ul class="plan-features" id="planFeatures"></ul>
-    </div>
-
-    <!-- Billing descriptor (helps buyers recognize the charge) -->
-    <div class="pay-note">
-      <span class="pay-note-icon">🔒</span>
-      <span>Billed securely by <strong>Paddle</strong>. Your card statement will show <strong>PADDLE&#42;&nbsp;TIGERBESTB</strong></span>
-    </div>
-
-    <!-- Paddle Checkout Container -->
-    <div class="paddle-checkout-container" style="width: 100%; min-width: 312px; background-color: transparent;"></div>
+  <div class="billing" role="radiogroup" aria-label="Billing period" id="billingSwitch">
+    <button type="button" role="radio" data-billing="annual">Yearly <span class="save" id="saveTag">Save 36%</span></button>
+    <button type="button" role="radio" data-billing="monthly">Monthly</button>
   </div>
 
-  <!-- Trust Signals -->
-  <div class="trust">
-    <div class="trust-item"><span>🔒</span> SSL Encrypted via Paddle</div>
-    <div class="trust-item"><span>🛡️</span> 7-Day Refund</div>
-    <div class="trust-item"><span>⚡</span> Instant Activation</div>
-  </div>
-</div>
+  <section class="co-card" id="planCard" aria-live="polite">
+    <div class="co-head">
+      <h2 id="planName">Pro</h2>
+      <div class="co-price"><span id="planPrice">$69</span><small id="planPeriod">/ year</small></div>
+    </div>
+    <p class="co-note" id="planNote"></p>
+    <ul id="planFeatures"></ul>
+  </section>
 
-<footer>
-  <a href="index.html">Home</a>
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms of Service</a>
-  <a href="refund.html">Refund Policy</a>
-  <a href="support.html">Support</a>
-  <a href="mailto:hello@replymind.xyz">Contact</a>
-  <p style="margin-top: 12px;">© 2026 ReplyMind by TIGERBESTBRANDS LLC. All rights reserved.</p>
-  <p style="margin-top: 4px; font-size: 11px; color: rgba(255,255,255,0.15);">5830 EAST 2ND ST. PMB 90171, CASPER, WY 82609</p>
+  <p class="co-pay" id="payNote">Billed by <strong>Paddle</strong>, our reseller. Your card statement shows <strong>PADDLE*&nbsp;TIGERBESTB</strong>.</p>
+
+  <div class="paddle-checkout-container"></div>
+
+  <div class="co-trust" id="trust">
+    <span>Encrypted by Paddle</span><span>14-day money-back guarantee</span><span>Cancel any time</span>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="support.html">Support</a><a href="mailto:hello@replymind.xyz">Contact</a>
+    </nav>
+    <p>&copy; 2026 ReplyMind by TIGERBESTBRANDS LLC · 5830 East 2nd St. PMB 90171, Casper, WY 82609</p>
+  </div>
 </footer>
 
 <script>
-  // Plan data — each plan has monthly + annual pricing/priceIds.
-  // This page sells BOTH products. `product` matters: the webhook grants the
-  // entitlement per product, and without it a ConvertIQ buyer would have been
-  // silently charged for ReplyMind Pro (unknown plan keys fell back to `pro`).
+  // Plans sold on this page. `product` matters: the webhook grants the entitlement
+  // per product, so a ConvertIQ buyer is never charged for ReplyMind Pro.
+  //
+  // ReplyMind Pro v2.2.0: $9 a month or $69 a year. The two Paddle prices do not
+  // exist yet. Create them in Paddle (product ReplyMind), paste the ids below and set
+  // the same ids on the backend as PADDLE_PRICE_PRO_MONTHLY / PADDLE_PRICE_PRO_ANNUAL.
+  // A PASTE_ id never opens a checkout (see priceReady).
   var plans = {
-    // ── ReplyMind ──
     pro: {
       product: 'replymind',
-      name: 'Pro Plan', badge: 'Upgrading to Pro',
-      monthly: { price: '19',  period: '/month', priceId: 'pri_01kxcm80r76x68s6j9ca9sxezh' },
-      annual:  { price: '180', period: '/year',  priceId: 'pri_01kxcm80zff1am9sb9yw0c7hfq', note: 'Just $15/mo, billed annually. Save 21%.' },
-      features: ['Unlimited replies', 'All 12 intents + Custom', 'Gmail + LinkedIn DMs', 'Auto tone learning', 'Contact memory', 'Follow-up reminders']
+      name: 'ReplyMind Pro', badge: 'Upgrade to Pro',
+      monthly: { price: '$9',  period: '/ month', priceId: 'PASTE_PRO_MONTHLY_9_USD', note: 'Billed monthly. Cancel any time.' },
+      annual:  { price: '$69', period: '/ year',  priceId: 'PASTE_PRO_ANNUAL_69_USD', note: 'That is $5.75 a month. Save 36% against monthly.' },
+      features: ['Unlimited AI replies', 'Unlimited contact memory', 'All 12 intents + your own instruction', 'Unlimited follow-up reminders', 'Gmail and LinkedIn']
     },
-    business: {
-      product: 'replymind',
-      name: 'Business Plan', badge: 'Upgrading to Business',
-      monthly: { price: '49',  period: '/month', priceId: 'pri_01kxcm816skn0hxmh5m462rmc3' },
-      annual:  { price: '468', period: '/year',  priceId: 'pri_01kxcm81e427764yr1jm810xw3', note: 'Just $39/mo, billed annually. Save 20%.' },
-      features: ['Everything in Pro', 'Unlimited contact memory', 'Per-contact tone profiles', 'Shared team brand voice', 'Priority support', 'Advanced analytics']
-    },
-    // ── ConvertIQ ──
+    // ConvertIQ (sold from its own site through this page)
     operator: {
       product: 'convertiq',
-      name: 'Operator', badge: 'Upgrading ConvertIQ to Operator',
-      monthly: { price: '99',  period: '/month', priceId: 'pri_01kxcn55d65maasr0keyypbczf' },
-      annual:  { price: '948', period: '/year',  priceId: 'pri_01kxcn55mhmpz5b6120015h01k', note: 'Just $79/mo, billed annually. Save 20%.' },
+      name: 'ConvertIQ Operator', badge: 'Upgrade ConvertIQ',
+      monthly: { price: '$99',  period: '/ month', priceId: 'pri_01kxcn55d65maasr0keyypbczf' },
+      annual:  { price: '$948', period: '/ year',  priceId: 'pri_01kxcn55mhmpz5b6120015h01k', note: 'Just $79 a month, billed annually. Save 20%.' },
       features: ['Unlimited audits', 'Every leak, with the exact copy to fix it', 'Ad-to-page congruence', 'Scored against creative that actually converted', 'Audit any competitor page']
     },
     studio: {
       product: 'convertiq',
-      name: 'Studio', badge: 'Upgrading ConvertIQ to Studio',
-      monthly: { price: '299',  period: '/month', priceId: 'pri_01kxcn55w6srn0df6h1894xpy8' },
-      annual:  { price: '2868', period: '/year',  priceId: 'pri_01kxcn5637qsqer3pf7vptrrxd', note: 'Just $239/mo, billed annually. Save 20%.' },
+      name: 'ConvertIQ Studio', badge: 'Upgrade ConvertIQ',
+      monthly: { price: '$299',  period: '/ month', priceId: 'pri_01kxcn55w6srn0df6h1894xpy8' },
+      annual:  { price: '$2,868', period: '/ year', priceId: 'pri_01kxcn5637qsqer3pf7vptrrxd', note: 'Just $239 a month, billed annually. Save 20%.' },
       features: ['Everything in Operator', 'Multi-brand and multi-client workspaces', 'White-label PDF reports with your logo', 'Team seats', 'Priority support']
     }
   };
 
-  // Read plan + billing cycle from URL
-  var params = new URLSearchParams(window.location.search);
-  var planKey = plans[params.get('plan')] ? params.get('plan') : 'pro';
-  var billing = (params.get('billing') === 'annual') ? 'annual' : 'monthly';
-  var plan = plans[planKey];
-  var cycle = plan[billing];
-  var productKey = plan.product || 'replymind';
-  // The extension passes the logged-in account email so the webhook can upgrade
-  // the right account automatically. Falls back to whatever the buyer types in Paddle.
-  var accountEmail = (params.get('email') || '').trim();
-
-  document.getElementById('planBadge').textContent = '⚡ ' + plan.badge;
-  document.getElementById('planName').textContent = plan.name;
-  document.getElementById('planPrice').textContent = cycle.price;
-  document.querySelector('.plan-price .period').textContent = cycle.period;
-  document.title = plan.name + ' — ReplyMind Upgrade';
-
-  // Compact one-line feature summary (first few highlights)
-  document.getElementById('planMeta').textContent = plan.features.slice(0, 3).join(' · ');
-
-  // Annual savings note
-  if (cycle.note) {
-    var noteEl = document.createElement('div');
-    noteEl.style.cssText = 'margin-top:8px;font-size:12.5px;font-weight:600;color:var(--green-light)';
-    noteEl.textContent = cycle.note;
-    document.getElementById('planCard').appendChild(noteEl);
-  }
-
-  // ── Checkout pause (18.12.2026) ───────────────────────────────────────────
-  // The ReplyMind/ConvertIQ server that turns a payment into Pro access is offline,
-  // so no payment may be taken here. While CHECKOUT_PAUSED is true, Paddle.js is
-  // never loaded and no checkout opens. Set it to false when the server is back.
+  // ── Checkout pause (18.12.2026) ─────────────────────────────────────────────
+  // The server that turns a payment into Pro access is offline, so no payment may be
+  // taken here. While true, Paddle.js is never loaded. Set to false only when the
+  // backend answers /health AND the Pro price ids above are real.
   var CHECKOUT_PAUSED = true;
 
-  function showCheckoutPaused() {
-    document.getElementById('planBadge').textContent = 'Upgrades paused';
-    document.getElementById('pageTitle').textContent = 'Upgrades are paused';
-    document.querySelector('.subtitle').textContent = 'No payment can be taken on this page right now.';
-    document.querySelector('.pay-note').style.display = 'none';
-    document.querySelector('.trust').style.display = 'none';
-    var box = document.querySelector('.paddle-checkout-container');
-    box.innerHTML =
-      '<div class="pause-panel" role="status">' +
-        '<h2>Pro upgrades are temporarily paused for server maintenance — leave your email to get notified</h2>' +
-        '<p>We will write to you once when upgrades are back. Nothing is charged until then.</p>' +
-        '<form class="pause-form" id="notifyForm" novalidate>' +
+  var params = new URLSearchParams(window.location.search);
+  // Old links (plan=basic|business|premium) all land on the one Pro plan.
+  var planKey = plans[params.get('plan')] ? params.get('plan') : 'pro';
+  var plan = plans[planKey];
+  var productKey = plan.product || 'replymind';
+  var billing = params.get('billing') === 'monthly' ? 'monthly' : 'annual';
+  // The extension passes the signed-in account email so the webhook upgrades the right account.
+  var accountEmail = (params.get('email') || '').trim();
+  var started = false;
+
+  function priceReady(cycle) { return /^pri_[a-z0-9]+$/.test(cycle.priceId); }
+
+  function render() {
+    var cycle = plan[billing];
+    document.getElementById('planBadge').textContent = plan.badge;
+    document.getElementById('pageTitle').textContent = 'Upgrade to ' + plan.name.replace('ReplyMind ', '');
+    document.getElementById('planName').textContent = plan.name;
+    document.getElementById('planPrice').textContent = cycle.price;
+    document.getElementById('planPeriod').textContent = cycle.period;
+    document.getElementById('planNote').textContent = cycle.note || '';
+    document.getElementById('saveTag').textContent = productKey === 'replymind' ? 'Save 36%' : 'Save 20%';
+    var ul = document.getElementById('planFeatures'); ul.innerHTML = '';
+    plan.features.forEach(function (f) { var li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
+    document.querySelectorAll('#billingSwitch button').forEach(function (b) {
+      var on = b.getAttribute('data-billing') === billing;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    document.title = plan.name + ' · Upgrade';
+  }
+
+  document.querySelectorAll('#billingSwitch button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      billing = b.getAttribute('data-billing');
+      var u = new URL(window.location.href); u.searchParams.set('billing', billing); history.replaceState(null, '', u);
+      render();
+      if (!CHECKOUT_PAUSED && started) openCheckout();
+    });
+  });
+
+  function showPanel(title, text) {
+    document.getElementById('payNote').style.display = 'none';
+    document.getElementById('trust').style.display = 'none';
+    document.querySelector('.paddle-checkout-container').innerHTML =
+      '<div class="co-panel" role="status">' +
+        '<h2></h2><p></p>' +
+        '<form class="co-form" id="notifyForm" novalidate>' +
           '<input type="email" id="notifyEmail" autocomplete="email" placeholder="you@company.com" aria-label="Your email" />' +
-          '<button type="submit">Notify me</button>' +
+          '<button class="rm-btn" type="submit">Notify me</button>' +
         '</form>' +
-        '<p class="pause-msg" id="notifyMsg">Or email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.</p>' +
+        '<p class="co-msg" id="notifyMsg">Or email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.</p>' +
       '</div>';
+    var panel = document.querySelector('.co-panel');
+    panel.querySelector('h2').textContent = title;
+    panel.querySelector('p').textContent = text;
     var input = document.getElementById('notifyEmail');
     if (accountEmail) input.value = accountEmail;
     document.getElementById('notifyForm').addEventListener('submit', function (e) {
@@ -249,55 +183,55 @@
       var email = input.value.trim();
       var msg = document.getElementById('notifyMsg');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email.'; input.focus(); return; }
-      var subject = 'Notify me when ReplyMind Pro upgrades are back';
-      var body = 'Please email me at ' + email + ' when ' + plan.name + ' upgrades are back.';
+      var subject = 'Notify me when ' + plan.name + ' upgrades are open';
+      var body = 'Please email me at ' + email + ' when ' + plan.name + ' (' + billing + ') can be bought.';
       window.location.href = 'mailto:hello@replymind.xyz?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      msg.innerHTML = 'Your email app opened with the note ready. Press Send and we will write to you when upgrades are back. Nothing opened? Email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.';
+      msg.innerHTML = 'Your email app opened with the note ready. Press Send and we will write to you once. Nothing opened? Email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.';
     });
   }
 
-  function startPaddleCheckout() {
+  function openCheckout() {
+    var cycle = plan[billing];
+    if (!priceReady(cycle)) {
+      showPanel('This price opens soon. Leave your email to hear when it does.', 'Nothing is charged until then.');
+      return;
+    }
+    Paddle.Checkout.open({
+      settings: { displayMode: 'inline', frameTarget: 'paddle-checkout-container', frameInitialHeight: 450,
+                  frameStyle: 'width: 100%; min-width: 312px; background-color: transparent;' },
+      customer: accountEmail ? { email: accountEmail } : undefined,
+      customData: { account_email: accountEmail, plan: planKey, product: productKey, billing: billing },
+      items: [{ priceId: cycle.priceId, quantity: 1 }]
+    });
+  }
+
+  function startPaddle() {
     var tag = document.createElement('script');
     tag.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
-    tag.onload = runPaddle;
+    tag.onload = function () {
+      Paddle.Initialize({
+        token: 'live_fdc940732c5e24247a4132b2e80', // public client-side token
+        eventCallback: function (event) {
+          // Pro is granted by the Paddle webhook, by account email.
+          if (event && event.name === 'checkout.completed') window.location.href = 'success.html?product=' + productKey;
+        }
+      });
+      started = true;
+      openCheckout();
+    };
     document.head.appendChild(tag);
   }
 
-  function runPaddle() {
-    // Initialize Paddle using the provided Client-side Token
-    Paddle.Initialize({
-      token: 'live_fdc940732c5e24247a4132b2e80', // Starts with 'test_' for sandbox
-      eventCallback: function (event) {
-        // When payment completes, hand off to the success page with the transaction id.
-        // success.html polls the licensing Worker and shows the activation code.
-        if (event && event.name === 'checkout.completed') {
-          // Fulfillment is by account email via the Paddle webhook, so no code to carry.
-          window.location.href = 'success.html';
-        }
-      }
-    });
-
-    // Guard: if the new prices haven't been created in Paddle yet, don't open a
-    // broken checkout. Show a friendly note instead.
-    if (/PASTE_/.test(cycle.priceId)) {
-      document.querySelector('.paddle-checkout-container').innerHTML =
-        '<div style="padding:24px;border:1px solid var(--border);border-radius:12px;color:var(--white-70);font-size:14px;line-height:1.6">Checkout for this plan is being finalized. Please email <a href="mailto:hello@replymind.xyz" style="color:var(--blue-bright)">hello@replymind.xyz</a> and we will get you set up right away.</div>';
-    } else {
-      Paddle.Checkout.open({
-        settings: {
-          displayMode: "inline",
-          frameTarget: "paddle-checkout-container",
-          frameInitialHeight: 450,
-          frameStyle: "width: 100%; min-width: 312px; background-color: transparent;"
-        },
-        customer: accountEmail ? { email: accountEmail } : undefined,
-        customData: { account_email: accountEmail, plan: planKey, product: productKey },
-        items: [{ priceId: cycle.priceId, quantity: 1 }]
-      });
-    }
+  render();
+  if (CHECKOUT_PAUSED) {
+    document.getElementById('planBadge').textContent = 'Upgrades paused';
+    document.getElementById('pageSub').textContent = 'No payment can be taken on this page right now.';
+    showPanel('Pro upgrades are paused for server maintenance. Leave your email to hear when they are back.', 'We will write to you once. Nothing is charged until then.');
+  } else if (!priceReady(plan[billing]) && !priceReady(plan[billing === 'annual' ? 'monthly' : 'annual'])) {
+    openCheckout(); // shows the "opens soon" panel without loading Paddle
+  } else {
+    startPaddle();
   }
-
-  if (CHECKOUT_PAUSED) { showCheckoutPaused(); } else { startPaddleCheckout(); }
 </script>
 </body>
 </html>

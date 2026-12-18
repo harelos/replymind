@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment received · ReplyMind</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/legal.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="./" class="brand" aria-label="ReplyMind home"><span class="brand-mark" aria-hidden="true">R</span>ReplyMind</a>
+  </div>
+</header>
+<main class="doc">
+  <p class="kicker">Payment received</p>
+  <h1 id="title">Thank you. Pro is turning on.</h1>
+  <p class="updated">Paddle emailed your receipt. It also has the link to manage or cancel your subscription.</p>
+  <div class="box" id="steps">
+    <h3>What happens now</h3>
+    <ol>
+      <li>Pro turns on for the email you paid with, usually within a minute.</li>
+      <li>Open the ReplyMind popup in Chrome (the extension icon). It shows <strong>Pro</strong>.</li>
+      <li>Go back to Gmail and reply. No more monthly limit.</li>
+    </ol>
+  </div>
+  <p>Still on Free after 10 minutes? Email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a> with your Paddle receipt and we switch it on by hand.</p>
+  <p><a class="rm-btn" href="https://mail.google.com/mail/u/0/#inbox">Open Gmail</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <nav aria-label="Legal"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="support.html">Support</a></nav>
+    <p>&copy; 2026 ReplyMind by TIGERBESTBRANDS LLC</p>
+  </div>
+</footer>
+<script>
+  // ConvertIQ buyers land here too (one Paddle account): show their next step instead.
+  if (new URLSearchParams(location.search).get('product') === 'convertiq') {
+    document.getElementById('title').textContent = 'Thank you. Your ConvertIQ plan is turning on.';
+    document.getElementById('steps').innerHTML = '<h3>What happens now</h3><p>Your plan turns on for the email you paid with, usually within a minute. Sign in to ConvertIQ with that email.</p>';
+    document.querySelector('.rm-btn').remove();
+  }
+</script>
+</body>
+</html>
