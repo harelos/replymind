@@ -6,7 +6,7 @@
   <title>Upgrade — ReplyMind</title>
   <meta name="description" content="Upgrade your ReplyMind plan to unlock unlimited AI-powered email replies, custom intents, contact memory, and LinkedIn support." />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <!-- Paddle.js loads only when CHECKOUT_PAUSED is false (see the script at the bottom). -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -88,6 +88,14 @@
       .form-group { flex-direction: column; }
       .trust { gap: 16px; }
     }
+    .pause-panel { background: var(--navy-2); border: 1.5px solid rgba(79,142,247,0.35); border-radius: 14px; padding: 22px 20px; text-align: left; }
+    .pause-panel h2 { font-family: var(--font-body); font-size: 18px; line-height: 1.4; font-weight: 700; margin-bottom: 10px; }
+    .pause-panel p { font-size: 15px; line-height: 1.6; color: var(--white-70); }
+    .pause-form { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .pause-form input { flex: 1 1 200px; min-width: 0; font: 500 15px var(--font-body); color: var(--white); background: var(--navy-3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .pause-form button { flex: 0 0 auto; font: 700 15px var(--font-body); color: var(--white); background: var(--blue); border: 0; border-radius: 10px; padding: 12px 18px; cursor: pointer; }
+    .pause-msg { margin-top: 12px; font-size: 14px !important; }
+    .pause-msg a, .pause-panel a { color: var(--blue-bright); }
   </style>
 </head>
 <body>
@@ -211,37 +219,85 @@
     document.getElementById('planCard').appendChild(noteEl);
   }
 
-  // Initialize Paddle using the provided Client-side Token
-  Paddle.Initialize({
-    token: 'live_fdc940732c5e24247a4132b2e80', // Starts with 'test_' for sandbox
-    eventCallback: function (event) {
-      // When payment completes, hand off to the success page with the transaction id.
-      // success.html polls the licensing Worker and shows the activation code.
-      if (event && event.name === 'checkout.completed') {
-        // Fulfillment is by account email via the Paddle webhook, so no code to carry.
-        window.location.href = 'success.html';
-      }
-    }
-  });
+  // ── Checkout pause (18.12.2026) ───────────────────────────────────────────
+  // The ReplyMind/ConvertIQ server that turns a payment into Pro access is offline,
+  // so no payment may be taken here. While CHECKOUT_PAUSED is true, Paddle.js is
+  // never loaded and no checkout opens. Set it to false when the server is back.
+  var CHECKOUT_PAUSED = true;
 
-  // Guard: if the new prices haven't been created in Paddle yet, don't open a
-  // broken checkout. Show a friendly note instead.
-  if (/PASTE_/.test(cycle.priceId)) {
-    document.querySelector('.paddle-checkout-container').innerHTML =
-      '<div style="padding:24px;border:1px solid var(--border);border-radius:12px;color:var(--white-70);font-size:14px;line-height:1.6">Checkout for this plan is being finalized. Please email <a href="mailto:hello@replymind.xyz" style="color:var(--blue-bright)">hello@replymind.xyz</a> and we will get you set up right away.</div>';
-  } else {
-    Paddle.Checkout.open({
-      settings: {
-        displayMode: "inline",
-        frameTarget: "paddle-checkout-container",
-        frameInitialHeight: 450,
-        frameStyle: "width: 100%; min-width: 312px; background-color: transparent;"
-      },
-      customer: accountEmail ? { email: accountEmail } : undefined,
-      customData: { account_email: accountEmail, plan: planKey, product: productKey },
-      items: [{ priceId: cycle.priceId, quantity: 1 }]
+  function showCheckoutPaused() {
+    document.getElementById('planBadge').textContent = 'Upgrades paused';
+    document.getElementById('pageTitle').textContent = 'Upgrades are paused';
+    document.querySelector('.subtitle').textContent = 'No payment can be taken on this page right now.';
+    document.querySelector('.pay-note').style.display = 'none';
+    document.querySelector('.trust').style.display = 'none';
+    var box = document.querySelector('.paddle-checkout-container');
+    box.innerHTML =
+      '<div class="pause-panel" role="status">' +
+        '<h2>Pro upgrades are temporarily paused for server maintenance — leave your email to get notified</h2>' +
+        '<p>We will write to you once when upgrades are back. Nothing is charged until then.</p>' +
+        '<form class="pause-form" id="notifyForm" novalidate>' +
+          '<input type="email" id="notifyEmail" autocomplete="email" placeholder="you@company.com" aria-label="Your email" />' +
+          '<button type="submit">Notify me</button>' +
+        '</form>' +
+        '<p class="pause-msg" id="notifyMsg">Or email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.</p>' +
+      '</div>';
+    var input = document.getElementById('notifyEmail');
+    if (accountEmail) input.value = accountEmail;
+    document.getElementById('notifyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      var msg = document.getElementById('notifyMsg');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email.'; input.focus(); return; }
+      var subject = 'Notify me when ReplyMind Pro upgrades are back';
+      var body = 'Please email me at ' + email + ' when ' + plan.name + ' upgrades are back.';
+      window.location.href = 'mailto:hello@replymind.xyz?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      msg.innerHTML = 'Your email app opened with the note ready. Press Send and we will write to you when upgrades are back. Nothing opened? Email <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.';
     });
   }
+
+  function startPaddleCheckout() {
+    var tag = document.createElement('script');
+    tag.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+    tag.onload = runPaddle;
+    document.head.appendChild(tag);
+  }
+
+  function runPaddle() {
+    // Initialize Paddle using the provided Client-side Token
+    Paddle.Initialize({
+      token: 'live_fdc940732c5e24247a4132b2e80', // Starts with 'test_' for sandbox
+      eventCallback: function (event) {
+        // When payment completes, hand off to the success page with the transaction id.
+        // success.html polls the licensing Worker and shows the activation code.
+        if (event && event.name === 'checkout.completed') {
+          // Fulfillment is by account email via the Paddle webhook, so no code to carry.
+          window.location.href = 'success.html';
+        }
+      }
+    });
+
+    // Guard: if the new prices haven't been created in Paddle yet, don't open a
+    // broken checkout. Show a friendly note instead.
+    if (/PASTE_/.test(cycle.priceId)) {
+      document.querySelector('.paddle-checkout-container').innerHTML =
+        '<div style="padding:24px;border:1px solid var(--border);border-radius:12px;color:var(--white-70);font-size:14px;line-height:1.6">Checkout for this plan is being finalized. Please email <a href="mailto:hello@replymind.xyz" style="color:var(--blue-bright)">hello@replymind.xyz</a> and we will get you set up right away.</div>';
+    } else {
+      Paddle.Checkout.open({
+        settings: {
+          displayMode: "inline",
+          frameTarget: "paddle-checkout-container",
+          frameInitialHeight: 450,
+          frameStyle: "width: 100%; min-width: 312px; background-color: transparent;"
+        },
+        customer: accountEmail ? { email: accountEmail } : undefined,
+        customData: { account_email: accountEmail, plan: planKey, product: productKey },
+        items: [{ priceId: cycle.priceId, quantity: 1 }]
+      });
+    }
+  }
+
+  if (CHECKOUT_PAUSED) { showCheckoutPaused(); } else { startPaddleCheckout(); }
 </script>
 </body>
 </html>
