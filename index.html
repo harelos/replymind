@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReplyMind: Gmail replies that sound like you</title>
-  <meta name="description" content="ReplyMind drafts Gmail replies in your own voice. Pick what you want to say, edit, send. 15 free replies a month. Pro is $9 a month or $69 a year." />
-  <meta property="og:title" content="ReplyMind: Gmail replies that sound like you" />
-  <meta property="og:description" content="Pick what you want to say. ReplyMind drafts it in your voice, right inside Gmail." />
+  <title>ReplyMind: email replies that don't read like AI</title>
+  <meta name="description" content="Type 3 words, get a Gmail reply in your own voice. The Anti-AI Slop filter removes em-dashes and AI clichés. Contact notes stay on your computer. 15 free replies a month, Pro $9 a month." />
+  <meta property="og:title" content="ReplyMind: email replies that don't read like AI" />
+  <meta property="og:description" content="Type 3 words. Get a sharp reply in your writing voice, with contact memory stored on your computer. $9 a month, not $30+." />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/tokens.css" />
   <link rel="stylesheet" href="assets/site.css" />
@@ -17,10 +17,10 @@
   <div class="wrap nav-row">
     <a href="./" class="brand" aria-label="ReplyMind home"><span class="brand-mark" aria-hidden="true">R</span>ReplyMind</a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#demo">Demo</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#privacy">Privacy</a>
-      <a href="#faq">FAQ</a>
     </nav>
     <a class="rm-btn nav-cta" href="https://chromewebstore.google.com/detail/replymind-%E2%80%93-ai-reply-assi/pjoibapolglmhhkgfilpgailpjmiekai">Add to Chrome, free</a>
   </div>
@@ -32,16 +32,16 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="kicker">Chrome extension for Gmail and LinkedIn</p>
-        <h1>Gmail replies that sound like you wrote them.</h1>
-        <p class="lead">Open an email, pick what you want to say (accept, decline, schedule, ask for details) and ReplyMind drafts the reply in your voice, inside Gmail. You read it, change what you like, and send.</p>
+        <h1>Email replies that don't read like AI. Zero inbox snooping.</h1>
+        <p class="lead">Type 3 words. Get a sharp reply in your writing voice, with per-contact memory stored on your computer. $9 a month, not $30+.</p>
         <div class="hero-actions">
           <a class="rm-btn btn-lg" href="https://chromewebstore.google.com/detail/replymind-%E2%80%93-ai-reply-assi/pjoibapolglmhhkgfilpgailpjmiekai">Add to Chrome, free</a>
-          <a class="rm-btn rm-btn--secondary btn-lg" href="#pricing">See pricing</a>
+          <a class="rm-btn rm-btn--secondary btn-lg" href="#demo">See the filter work</a>
         </div>
         <ul class="hero-facts">
           <li>15 free replies a month, no card</li>
-          <li>Rated 4.5 on the Chrome Web Store</li>
-          <li>Your sample emails stay in your browser</li>
+          <li>Anti-AI Slop filter on by default</li>
+          <li>No Google sign-in, no inbox access</li>
         </ul>
       </div>
 
@@ -53,18 +53,15 @@
           <span class="pill">Meeting request</span>
         </div>
         <div class="panel-body">
-          <p class="panel-q">How do you want to reply?</p>
-          <div class="chips">
-            <span class="chip on">Accept</span><span class="chip">Decline</span><span class="chip">Maybe</span>
-            <span class="chip">Schedule</span><span class="chip">More info</span>
-          </div>
+          <div class="bar-demo"><span>move to Thu 10, same agenda</span><span class="bar-enter" aria-hidden="true">&#8629;</span></div>
+          <p class="mem-demo">Using memory for Dana: "Keep it blunt, no small talk"</p>
+          <div class="tools-demo"><span>Or tap one:</span><span class="slop-demo">Anti-AI Slop: ON</span></div>
           <div class="draft">
-            <p class="draft-tags"><span>Accept</span><span>Your voice</span></p>
-            <p>Hi Dana, Thursday at 10 works. I'll bring last quarter's numbers so we can go straight to the plan. See you then.</p>
+            <p class="draft-tags"><span>Your words</span><span>Your voice</span></p>
+            <p>Dana, Thursday at 10 works. Same agenda, I'll bring the numbers.</p>
           </div>
           <div class="panel-actions">
             <span class="rm-btn rm-btn--block">Insert into reply</span>
-            <span class="rm-btn rm-btn--secondary rm-btn--block">Try another intent</span>
           </div>
         </div>
         <figcaption>Illustration of the sidebar. The draft goes into your reply box. Nothing is sent until you press Send.</figcaption>
@@ -72,28 +69,36 @@
     </div>
   </section>
 
-  <!-- PROOF: same email, two replies -->
-  <section class="section" id="proof">
+  <!-- LIVE DEMO: the real filter, in this page -->
+  <section class="section" id="demo">
     <div class="wrap">
-      <p class="kicker">Same email. Two replies.</p>
-      <h2>Generic AI writes a letter. ReplyMind writes your reply.</h2>
+      <p class="kicker">Live demo. The real filter, running in this page.</p>
+      <h2>Same email. One reply reads like AI. One reads like you.</h2>
       <div class="email-in">
         <p class="email-meta"><span>From: Dana Levi</span><span>Subject: Can we move Thursday's review?</span></p>
-        <p>Hi, something came up on Thursday afternoon. Could we do the quarterly review in the morning instead? Any time before 12 works for me.</p>
+        <p>Hi Alex, something came up on Thursday afternoon. Could we do the quarterly review in the morning instead? Any time before 12 works for me.</p>
       </div>
       <div class="compare">
-        <article class="reply-card">
-          <header><span class="tag tag-muted">Generic AI</span></header>
-          <p>Dear Dana,<br><br>Thank you for reaching out regarding the scheduling of our quarterly review. I would be delighted to accommodate your request. Please let me know which morning time slot would be most convenient for you, and I will make the necessary arrangements.<br><br>Kind regards</p>
-          <footer>45 words · formal · asks her to decide again</footer>
+        <article class="reply-card slop-card">
+          <header><span class="tag tag-muted">Generic AI draft</span></header>
+          <p class="slop-text" id="slopOut" data-src="Dear Dana,&#10;&#10;Thank you so much for reaching out with this thoughtful inquiry! I hope this email finds you well. I'm thrilled to confirm that Thursday morning works perfectly &#8212; 10:00 AM would be ideal. I will seamlessly carry over our existing agenda so we can delve into the quarterly numbers. Please don't hesitate to reach out if anything changes.&#10;&#10;Warm regards,&#10;Alex"></p>
+          <footer id="slopCount">Red: what the Anti-AI Slop filter removes. Green: what it puts back.</footer>
         </article>
         <article class="reply-card mine">
-          <header><span class="tag">Your voice</span></header>
-          <p>Hi Dana, no problem. 10:00 on Thursday? I'll keep the same agenda.<br><br>Thanks,<br>Alex</p>
-          <footer>14 words · short, first name, a time she can say yes to</footer>
+          <header><span class="tag">ReplyMind</span></header>
+          <p class="typed"><span class="typed-label">Typed:</span> move to Thu 10, same agenda</p>
+          <p class="mem-demo">Using memory for Dana: "Keep it blunt, no small talk"</p>
+          <p>Dana, Thursday at 10 works. Same agenda, I'll bring the numbers.</p>
+          <footer>2 sentences · her note followed · a time she can say yes to</footer>
         </article>
       </div>
-      <p class="note">An example, written to show the difference. Your drafts follow the tone you choose and, if you switch it on, the replies you actually send.</p>
+      <p class="note">The generic draft was written for this demo. The red and green marks are not drawn by hand: <code>anti-slop.js</code>, the same file our server runs on every draft, works on it right here in your browser. The ReplyMind reply is an example of a draft for someone who writes short.</p>
+
+      <div class="try">
+        <label for="tryIn"><strong>Try it on your own text.</strong> Paste any AI-written email. Nothing you paste leaves this page.</label>
+        <textarea id="tryIn" rows="5" placeholder="Paste an AI draft here..."></textarea>
+        <p class="try-out" id="tryOut" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -110,8 +115,8 @@
         </li>
         <li>
           <span class="step-n">2</span>
-          <h3>Reply from Gmail</h3>
-          <p>Open any email and press ReplyMind. Choose what you want to say. The draft lands in your reply box.</p>
+          <h3>Type 3 words, press Enter</h3>
+          <p>Open any email and press ReplyMind. Type what you mean ("push to Thu, keep price firm") or tap an intent. The draft lands in your reply box.</p>
         </li>
         <li>
           <span class="step-n">3</span>
@@ -128,12 +133,12 @@
       <p class="kicker">What you get</p>
       <h2>Built for the replies you write every day.</h2>
       <div class="features">
-        <div class="feature"><h3>12 reply intents</h3><p>Accept, decline, maybe, schedule, more info, delegate, check in, negotiate, thank you, apologise, introduce, or your own instruction. 5 on Free, all on Pro.</p></div>
-        <div class="feature"><h3>Your voice</h3><p>Start from a preset or your own emails. Short or long, first names or formal, sign-off and all.</p></div>
-        <div class="feature"><h3>Contact memory</h3><p>Note how each person likes to be written to ("prefers short emails"). Free keeps 3 contacts, Pro keeps all of them.</p></div>
+        <div class="feature"><h3>Anti-AI Slop filter</h3><p>Every draft is checked by code, not by another AI. Em-dashes, "hope this finds you well", "delve", "circling back" and gushing first lines are gone before you see it. One tap turns it off.</p></div>
+        <div class="feature"><h3>3 words, or one tap</h3><p>Type what you mean and press Enter, on every plan. Or tap one of 11 intents: accept, decline, schedule, negotiate and more. 5 on Free, all on Pro.</p></div>
+        <div class="feature"><h3>Your voice, measured</h3><p>Your sentence length, greeting, sign-off and contractions become hard rules for every draft. 2 to 4 sentences unless the email needs more.</p></div>
+        <div class="feature"><h3>Contact memory</h3><p>Note how each person likes to be written to ("keep it blunt"). The note stays in Chrome on your computer. Free keeps 3 contacts, Pro keeps all of them.</p></div>
         <div class="feature"><h3>Same language back</h3><p>Replies in the language of the email you got: English, Hebrew, Spanish, French, German and more.</p></div>
-        <div class="feature"><h3>Follow-up reminders</h3><p>Set a reminder when you reply and Chrome reminds you to follow up. One on Free, unlimited on Pro.</p></div>
-        <div class="feature"><h3>LinkedIn messages</h3><p>The same intents in LinkedIn direct messages. Pro.</p></div>
+        <div class="feature"><h3>Follow-ups and LinkedIn</h3><p>Chrome reminds you to follow up: one reminder on Free, unlimited on Pro. Pro also works in LinkedIn messages.</p></div>
       </div>
     </div>
   </section>
@@ -154,7 +159,8 @@
           <p class="price-sub">Forever. No card.</p>
           <ul>
             <li>15 AI replies a month</li>
-            <li>5 reply intents</li>
+            <li>The 3-word bar + 5 one-tap intents</li>
+            <li>Anti-AI Slop filter</li>
             <li>Contact memory for 3 people</li>
             <li>Your voice (preset or pasted)</li>
             <li>1 follow-up reminder</li>
@@ -168,7 +174,7 @@
           <p class="price-sub" id="proSub">Billed $69 a year. Save 36%.</p>
           <ul>
             <li><strong>Unlimited</strong> AI replies</li>
-            <li>All 12 intents + your own instruction</li>
+            <li>All 11 one-tap intents</li>
             <li><strong>Unlimited</strong> contact memory</li>
             <li>Unlimited follow-up reminders</li>
             <li>Gmail and LinkedIn</li>
@@ -181,29 +187,45 @@
     </div>
   </section>
 
-  <!-- PRIVACY -->
+  <!-- PRIVACY: ReplyMind vs inbox-connected assistants -->
   <section class="section" id="privacy">
     <div class="wrap">
-      <p class="kicker">Privacy</p>
-      <h2>What leaves your browser, and what never does.</h2>
-      <div class="privacy">
-        <div>
-          <h3>Stays on your computer</h3>
-          <ul>
-            <li>Emails you paste to set your voice</li>
-            <li>The sample of your sent replies used to tune your tone</li>
-            <li>Your inbox. ReplyMind reads only the email you are replying to, only when you press it</li>
-          </ul>
+      <p class="kicker">Privacy, side by side</p>
+      <h2>Your inbox stays yours.</h2>
+      <div class="vs" role="table" aria-label="ReplyMind compared with inbox-connected assistants">
+        <div class="vs-row vs-head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">ReplyMind</span>
+          <span role="columnheader">Inbox-connected assistants, e.g. Fyxer</span>
         </div>
-        <div>
-          <h3>Sent to write a draft</h3>
-          <ul>
-            <li>The email you reply to and your tone settings go to our server and to OpenAI to write the draft. We do not store the text.</li>
-            <li>If something breaks, a crash report (which part of Gmail failed, never your email text) helps us fix it.</li>
-          </ul>
+        <div class="vs-row" role="row">
+          <strong role="rowheader">Voice training</strong>
+          <span role="cell" data-label="ReplyMind">Measured in your browser (<code>voice.js</code>). Your sent mail is never uploaded. Only the measured style (sentence length, greeting, sign-off) goes with a draft request.</span>
+          <span role="cell" data-label="Fyxer">"Fyxer analyzes the writing style in your inbox to generate draft replies"</span>
+        </div>
+        <div class="vs-row" role="row">
+          <strong role="rowheader">Contact notes</strong>
+          <span role="cell" data-label="ReplyMind">Kept in Chrome on your computer (<code>chrome.storage.local</code>), not in anyone's CRM. A note goes only with a draft for that person and is not stored on our server.</span>
+          <span role="cell" data-label="Fyxer">A "personal profile: who matters to you, how you write", built by the service.</span>
+        </div>
+        <div class="vs-row" role="row">
+          <strong role="rowheader">Inbox access</strong>
+          <span role="cell" data-label="ReplyMind">No Google sign-in and no Gmail API access, so no inbox-wide read or write. ReplyMind reads the one email you reply to, when you press it.</span>
+          <span role="cell" data-label="Fyxer">Connects through Google's or Microsoft's API. "Fyxer only scans emails in your inbox and sent Items."</span>
+        </div>
+        <div class="vs-row" role="row">
+          <strong role="rowheader">Model training</strong>
+          <span role="cell" data-label="ReplyMind">Your text is not used to train models. OpenAI writes the draft and does not train on API data by default.</span>
+          <span role="cell" data-label="Fyxer">"Fyxer may use your data to train its own private AI models unless you opt out."</span>
+        </div>
+        <div class="vs-row" role="row">
+          <strong role="rowheader">Price</strong>
+          <span role="cell" data-label="ReplyMind"><strong>$9 a month or $69 a year.</strong> Free: 15 replies a month and 3 contacts.</span>
+          <span role="cell" data-label="Fyxer">Pro $49 a month, or $37 a month billed yearly.</span>
         </div>
       </div>
-      <p class="note"><a href="privacy.html">Read the privacy policy</a></p>
+      <p class="note">Fyxer quotes and prices are from <a href="https://support.fyxer.com/article/what-fyxer-needs-access-to-and-why">Fyxer's help center</a>, its <a href="https://support.fyxer.com/article/apis-and-permissions-fyxer-uses-during-setup">permissions page</a> and <a href="https://www.fyxer.com/pricing">fyxer.com/pricing</a>, read on 19 December 2026. Fyxer is a trademark of its owner.</p>
+      <p class="note">What does leave your browser: the email you reply to, your 3 words, the note for that person and your measured style go to our server and to OpenAI to write the draft. We do not store the text. If something breaks, a crash report (never your email text) helps us fix it. Inside Gmail, the compose bar uses InboxSDK by Streak, which sends a few technical events with a scrambled form of your Gmail address to Streak, never email text. <a href="privacy.html">Read the privacy policy</a>.</p>
     </div>
   </section>
 
@@ -212,9 +234,11 @@
     <div class="wrap narrow">
       <p class="kicker">FAQ</p>
       <h2>Questions</h2>
+      <details><summary>Can people tell it was written with AI?</summary><p>ReplyMind removes the usual tells (em-dashes, stock phrases, gushing first lines), writes in your measured style and keeps it to 2 to 4 sentences. You read and edit every draft before you send it, so the last word is always yours.</p></details>
       <details><summary>Does ReplyMind send emails for me?</summary><p>No. It writes a draft into your reply box. You read it, edit it and press Send yourself.</p></details>
+      <details><summary>Chrome says it can "read and change your data on mail.google.com". Why?</summary><p>That is how the ReplyMind button and sidebar appear inside Gmail. There is no Google sign-in and no Gmail API access: ReplyMind reads the one email you reply to, when you press it.</p></details>
       <details><summary>How fast can I start?</summary><p>Install, pick Direct, Warm or Executive, and you are in Gmail. It takes one click and a few seconds. You can paste your own emails later from the extension.</p></details>
-      <details><summary>What happens at 15 replies?</summary><p>The free plan resets on the first of each month. You can keep writing yourself or go Pro for unlimited replies.</p></details>
+      <details><summary>What happens at 15 replies?</summary><p>The free plan resets on the first of each month. Drafts from the 3-word bar count toward the 15. You can keep writing yourself or go Pro for unlimited replies.</p></details>
       <details><summary>How does Pro turn on after I pay?</summary><p>Pay with the same email as your ReplyMind account. Pro turns on by itself, usually within a minute. If it does not, write to <a href="mailto:hello@replymind.xyz">hello@replymind.xyz</a>.</p></details>
       <details><summary>How do I cancel?</summary><p>Every Paddle receipt has a link to manage or cancel the subscription. Or write to us and we cancel it for you.</p></details>
       <details><summary>Does it work with Google Workspace?</summary><p>Yes, personal Gmail and Google Workspace accounts.</p></details>
@@ -224,7 +248,7 @@
   <!-- FINAL -->
   <section class="final">
     <div class="wrap">
-      <h2>Your next reply, in your voice, in one click.</h2>
+      <h2>Your next reply: 3 words, your voice, no AI tells.</h2>
       <a class="rm-btn btn-lg" href="https://chromewebstore.google.com/detail/replymind-%E2%80%93-ai-reply-assi/pjoibapolglmhhkgfilpgailpjmiekai">Add to Chrome, free</a>
       <p class="note center">15 free replies a month · No card</p>
     </div>
@@ -272,5 +296,7 @@
     buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-billing')); }); });
   })();
 </script>
+<script src="assets/anti-slop.js"></script>
+<script src="assets/demo.js"></script>
 </body>
 </html>
