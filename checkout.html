@@ -117,15 +117,18 @@
   // ── Checkout pause (18.12.2026) ─────────────────────────────────────────────
   // The server and the prices are ready (tested 25.12.2026). What is missing: the extension in the
   // Chrome Web Store (2.1.4) still calls the old server that no longer exists, so a buyer would pay
-  // and get nothing. Set to false only after version 2.3.0 is live in the store.
-  // While true, Paddle.js is never loaded.
-  var CHECKOUT_PAUSED = true;
+  // and get nothing. Take 'replymind' off the list only after version 2.3.0 is live in the store.
+  // Per product since 25.12.2026: ConvertIQ is sold through this page too and its store version has
+  // the same old-server problem, so opening ReplyMind must not open ConvertIQ.
+  // A product on this list takes no payment and Paddle.js is never loaded for it.
+  var PAUSED_PRODUCTS = ['replymind', 'convertiq'];
 
   var params = new URLSearchParams(window.location.search);
   // Old links (plan=basic|business|premium) all land on the one Pro plan.
   var planKey = plans[params.get('plan')] ? params.get('plan') : 'pro';
   var plan = plans[planKey];
   var productKey = plan.product || 'replymind';
+  var CHECKOUT_PAUSED = PAUSED_PRODUCTS.indexOf(productKey) > -1;
   var billing = params.get('billing') === 'monthly' ? 'monthly' : 'annual';
   // The extension passes the signed-in account email so the webhook upgrades the right account.
   var accountEmail = (params.get('email') || '').trim();
