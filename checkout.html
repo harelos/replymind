@@ -87,16 +87,14 @@
   // Plans sold on this page. `product` matters: the webhook grants the entitlement
   // per product, so a ConvertIQ buyer is never charged for ReplyMind Pro.
   //
-  // ReplyMind Pro v2.2.0: $9 a month or $69 a year. The two Paddle prices do not
-  // exist yet. Create them in Paddle (product ReplyMind), paste the ids below and set
-  // the same ids on the backend as PADDLE_PRICE_PRO_MONTHLY / PADDLE_PRICE_PRO_ANNUAL.
-  // A PASTE_ id never opens a checkout (see priceReady).
+  // ReplyMind Pro: $9 a month or $69 a year. Both prices exist in Paddle since 25.12.2026 and
+  // the server knows them (PADDLE_PRICE_PRO_MONTHLY / PADDLE_PRICE_PRO_ANNUAL).
   var plans = {
     pro: {
       product: 'replymind',
       name: 'ReplyMind Pro', badge: 'Upgrade to Pro',
-      monthly: { price: '$9',  period: '/ month', priceId: 'PASTE_PRO_MONTHLY_9_USD', note: 'Billed monthly. Cancel any time.' },
-      annual:  { price: '$69', period: '/ year',  priceId: 'PASTE_PRO_ANNUAL_69_USD', note: 'That is $5.75 a month. Save 36% against monthly.' },
+      monthly: { price: '$9',  period: '/ month', priceId: 'pri_01man4fvst25m8tktyx4106prh', note: 'Billed monthly. Cancel any time.' },
+      annual:  { price: '$69', period: '/ year',  priceId: 'pri_01man4fw0c6nxrmpg66py6fnt1', note: 'That is $5.75 a month. Save 36% against monthly.' },
       features: ['Unlimited AI replies', 'Unlimited contact memory', 'All 12 intents + your own instruction', 'Unlimited follow-up reminders', 'Gmail and LinkedIn']
     },
     // ConvertIQ (sold from its own site through this page)
@@ -117,9 +115,10 @@
   };
 
   // ── Checkout pause (18.12.2026) ─────────────────────────────────────────────
-  // The server that turns a payment into Pro access is offline, so no payment may be
-  // taken here. While true, Paddle.js is never loaded. Set to false only when the
-  // backend answers /health AND the Pro price ids above are real.
+  // The server and the prices are ready (tested 25.12.2026). What is missing: the extension in the
+  // Chrome Web Store (2.1.4) still calls the old server that no longer exists, so a buyer would pay
+  // and get nothing. Set to false only after version 2.3.0 is live in the store.
+  // While true, Paddle.js is never loaded.
   var CHECKOUT_PAUSED = true;
 
   var params = new URLSearchParams(window.location.search);
