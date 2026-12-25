@@ -121,7 +121,7 @@
   // Per product since 25.12.2026: ConvertIQ is sold through this page too and its store version has
   // the same old-server problem, so opening ReplyMind must not open ConvertIQ.
   // A product on this list takes no payment and Paddle.js is never loaded for it.
-  var PAUSED_PRODUCTS = ['replymind', 'convertiq'];
+  var PAUSED_PRODUCTS = ['convertiq'];
 
   var params = new URLSearchParams(window.location.search);
   // Old links (plan=basic|business|premium) all land on the one Pro plan.
